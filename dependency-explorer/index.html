@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10141d">
+    <meta name="description" content="Dimple est un explorateur de dossiers gratuit et open source : importez un dossier, explorez son arborescence et ses dépendances dans un graphe Mermaid interactif. 100 % local, vos fichiers ne quittent pas votre navigateur.">
+    <meta name="keywords" content="Dimple, Dimple Folder Explorer, explorateur de dossiers, dépendances, graphe Mermaid, arborescence, analyse de projet, open source, folder explorer, dependency graph">
+    <meta name="author" content="Dimple">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+    <link rel="canonical" href="__SITE_URL__">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dimple">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="ar_AR">
+    <meta property="og:url" content="__SITE_URL__">
+    <meta property="og:title" content="Dimple — comprenez vos grands dossiers">
+    <meta property="og:description" content="Explorez la structure de grands dossiers avec un graphique interactif. Vos fichiers restent dans votre navigateur.">
+    <meta property="og:image" content="__SITE_URL__og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo Dimple — Folder Explorer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dimple — comprenez vos grands dossiers">
+    <meta name="twitter:description" content="Explorateur de dossiers open source avec graphe Mermaid interactif. 100 % local.">
+    <meta name="twitter:image" content="__SITE_URL__og-image.png">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./site.webmanifest">
+    <title>Dimple — Folder Explorer : comprenez vos grands dossiers</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__#website",
+            "name": "Dimple",
+            "alternateName": ["Dimple Folder Explorer", "Dimple — comprenez vos grands dossiers"],
+            "url": "__SITE_URL__",
+            "inLanguage": ["fr", "en", "es", "ar"]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "__SITE_URL__#app",
+            "name": "Dimple",
+            "alternateName": "Dimple Folder Explorer",
+            "url": "__SITE_URL__",
+            "description": "Analyze a local folder and explain its structure in an interactive Mermaid graph.",
+            "image": "__SITE_URL__og-image.png",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires a browser that supports selecting directories and JavaScript modules.",
+            "inLanguage": ["fr", "en", "es", "ar"],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="./dependency-tree.css">
+    <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+    <script type="module" src="./dependency-tree.js?v=9"></script>
+  </head>
+  <body>
+    <noscript>
+      <p style="padding:16px;font-family:sans-serif">Dimple nécessite JavaScript pour analyser vos dossiers dans le navigateur. · Dimple needs JavaScript to analyze your folders in the browser.</p>
+    </noscript>
+    <header class="topbar">
+      <a class="brand" href="#" id="brand-home" aria-label="Dimple">
+        <span class="brand-mark" id="logo-slot">
+          <img src="./Dimple%20logo.svg" alt="" aria-hidden="true">
+        </span>
+        <span>
+          <strong>Dimple</strong>
+          <small>FOLDER EXPLORER</small>
+        </span>
+      </a>
+      <nav class="topbar-actions" aria-label="Navigation principale">
+        <button id="help-button" class="nav-button" type="button" data-i18n="help">Aide</button>
+        <button id="about-button" class="nav-button" type="button" data-i18n="about">À propos</button>
+        <label class="language-picker">
+          <span aria-hidden="true">◎</span>
+          <select id="language-picker" aria-label="Language">
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="es">ES</option>
+            <option value="ar">AR</option>
+          </select>
+        </label>
+        <button id="theme-button" class="theme-button" type="button" aria-label="Change theme" title="Change theme">☀</button>
+      </nav>
+      <div class="topbar-meta">
+      <span class="project-badge"><span class="status-dot"></span><span data-i18n="localAnalysis">Analyse locale</span></span>
+      <span id="module-count" class="module-count" hidden>—</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="home-screen" class="home-screen">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">OUTIL LOCAL · OPEN SOURCE</span></span>
+            <h1 data-i18n="heroTitle">Vos dossiers.<br><span>Expliqués simplement.</span></h1>
+            <p class="hero-description" data-i18n="heroDescription">Comprenez la structure des dossiers volumineux. Importez un dossier, lancez l’analyse et explorez son arborescence — sans envoyer vos fichiers ailleurs.</p>
+            <div class="hero-actions">
+              <button id="import-button" class="primary-button" type="button">
+                <span aria-hidden="true">＋</span><span data-i18n="importFolder">Importer un dossier</span>
+              </button>
+              <span class="privacy-note"><span aria-hidden="true">◇</span><span data-i18n="privacy">Vos fichiers restent sur votre appareil</span></span>
+            </div>
+            <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+            <p id="import-error" class="import-error" role="alert" hidden></p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-glow"></div>
+            <div class="visual-card">
+              <div class="visual-window-bar"><i></i><i></i><i></i><span>project / dependency map</span></div>
+              <svg class="preview-graph" viewBox="0 0 510 330" fill="none">
+                <path class="preview-edge" d="M253 82 128 147M253 82l130 65M128 183l-46 65M128 183l86 65M383 183l-45 65M383 183l83 65M214 265l-2 34M338 265l-1 34"/>
+                <rect class="preview-node preview-node-main" x="188" y="46" width="130" height="48" rx="9"/>
+                <text x="253" y="75">src / app.py</text>
+                <rect class="preview-node" x="64" y="133" width="128" height="48" rx="9"/>
+                <text x="128" y="162">src / core.py</text>
+                <rect class="preview-node preview-node-accent" x="319" y="133" width="128" height="48" rx="9"/>
+                <text x="383" y="162">src / utils.py</text>
+                <rect class="preview-node" x="24" y="241" width="116" height="48" rx="9"/>
+                <text x="82" y="270">models.py</text>
+                <rect class="preview-node preview-node-selected" x="155" y="241" width="116" height="48" rx="9"/>
+                <text x="213" y="270">parser.py</text>
+                <rect class="preview-node preview-node-accent" x="280" y="241" width="116" height="48" rx="9"/>
+                <text x="338" y="270">helpers.py</text>
+                <rect class="preview-node" x="408" y="241" width="92" height="48" rx="9"/>
+                <text x="454" y="270">config</text>
+              </svg>
+              <div class="visual-caption"><span class="caption-dot"></span><span data-i18n="previewCaption">Structure détectée · graphe interactif</span></div>
+            </div>
+            <div class="floating-chip chip-one"><span>JS</span> app.js</div>
+            <div class="floating-chip chip-two"><span>PY</span> core.py</div>
+          </div>
+        </div>
+
+        <section class="feature-row" aria-label="Fonctionnalités">
+          <article class="feature-card">
+            <span class="feature-icon feature-icon-purple">⌘</span>
+            <h2 data-i18n="featureExploreTitle">Explorez votre projet</h2>
+            <p data-i18n="featureExploreText">Naviguez dans l’arborescence et repérez rapidement les relations entre fichiers.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon feature-icon-cyan">◈</span>
+            <h2 data-i18n="featureGraphTitle">Comprenez les dépendances</h2>
+            <p data-i18n="featureGraphText">Suivez les imports sur un diagramme Mermaid que vous pouvez déplacer et zoomer.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon feature-icon-gold">◇</span>
+            <h2 data-i18n="featurePrivateTitle">Gardez le contrôle</h2>
+            <p data-i18n="featurePrivateText">L’analyse est effectuée localement. Le contenu de vos fichiers n’est pas téléversé.</p>
+          </article>
+        </section>
+        <footer class="home-footer"><span data-i18n="supportedHint">Tous les types de fichiers · rendu Mermaid</span></footer>
+      </section>
+
+      <section id="project-screen" class="project-screen" hidden>
+        <div class="project-intro">
+          <button id="back-home" class="back-button" type="button"><span aria-hidden="true">←</span><span data-i18n="backHome">Accueil</span></button>
+          <div class="project-title">
+            <div>
+              <span class="eyebrow"><span class="status-dot"></span><span data-i18n="projectReady">PROJET LOCAL</span></span>
+              <h1 id="project-name">project</h1>
+              <p id="project-summary"></p>
+            </div>
+            <button id="change-folder" class="secondary-button" type="button" data-i18n="changeFolder">Changer de dossier</button>
+          </div>
+          <div id="analysis-progress" class="analysis-progress" hidden>
+            <div class="progress-label"><span id="progress-message"></span><span id="progress-value">0%</span></div>
+            <div class="progress-track"><span id="progress-bar"></span></div>
+          </div>
+          <div id="analysis-error" class="analysis-error" role="alert" hidden></div>
+          <div id="analysis-results" class="analysis-results" hidden>
+            <div class="result-copy">
+              <span class="result-icon" aria-hidden="true">◈</span>
+              <div>
+                <strong id="result-title"></strong>
+                <p id="result-description"></p>
+              </div>
+            </div>
+            <button id="start-analysis" class="primary-button" type="button"><span aria-hidden="true">▶</span><span data-i18n="startAnalysis">Commencer l’analyse</span></button>
+          </div>
+        </div>
+
+        <div id="analysis-workspace" class="workspace" hidden>
+          <aside class="sidebar panel" aria-label="File explorer">
+            <div class="panel-heading">
+              <div><h2 data-i18n="explorer">Explorateur</h2><p data-i18n="sourceFiles">Fichiers source</p></div>
+              <span class="heading-icon" aria-hidden="true">⌘</span>
+            </div>
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="file-search" type="search" autocomplete="off" data-i18n-placeholder="searchFiles" placeholder="Rechercher un fichier...">
+              <kbd>/</kbd>
+            </label>
+            <nav class="file-tree" aria-label="Project file tree"><ul id="file-tree"></ul></nav>
+            <div class="sidebar-footer"><span class="python-dot"></span><span id="source-label"></span><code id="source-count"></code></div>
+          </aside>
+
+          <section class="graph-panel panel" aria-label="Dependency graph">
+            <div class="graph-toolbar">
+              <div class="graph-heading"><span class="graph-icon" aria-hidden="true">◈</span><div><h2 data-i18n="dependencyMap">Carte des dépendances</h2><p data-i18n="graphHint">Cliquez sur un nœud pour explorer ses liens</p></div></div>
+              <div class="graph-controls" aria-label="Graph controls">
+                <button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+                <button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+                <span class="toolbar-divider"></span>
+                <button id="reset" class="reset-button" type="button" data-i18n="recenter"><span aria-hidden="true">⟳</span> Recentrer</button>
+              </div>
+            </div>
+            <div id="graph-viewport" class="graph-viewport">
+              <div id="dependency-diagram" role="img" aria-label="Interactive dependency graph"></div>
+              <div id="graph-limit-notice" class="graph-limit-notice" hidden></div>
+              <div class="graph-hint"><span aria-hidden="true">✥</span><span data-i18n="dragHint">Glisser pour déplacer</span><i></i><span data-i18n="zoomHint">Molette pour zoomer</span></div>
+              <div id="graph-message" class="graph-message" hidden></div>
+            </div>
+          </section>
+
+          <aside class="details-panel panel" aria-label="Selected file details">
+            <div class="panel-heading details-heading"><div><h2 data-i18n="inspector">Inspecteur</h2><p data-i18n="moduleDetails">Détails du module sélectionné</p></div><span class="heading-icon" aria-hidden="true">⌁</span></div>
+            <div id="file-details" class="file-details"><div class="empty-selection"><span class="empty-icon" aria-hidden="true">◇</span><p data-i18n="selectFile">Sélectionnez un fichier dans l’explorateur ou sur le graphe.</p></div></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="info-dialog" class="info-dialog">
+      <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+      <span class="feature-icon feature-icon-purple">◇</span>
+      <h2 data-i18n="aboutTitle">À propos de Dimple</h2>
+      <p data-i18n="aboutText">Un outil open source pour explorer les dépendances de projets logiciels. L’analyse se déroule dans votre navigateur et les fichiers ne quittent pas votre appareil.</p>
+    </dialog>
+
+    <dialog id="help-dialog" class="info-dialog">
+      <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+      <span class="feature-icon feature-icon-cyan">⌘</span>
+      <h2 data-i18n="helpTitle">Comment utiliser l’outil</h2>
+      <ol>
+        <li data-i18n="helpStep1">Importez un dossier de projet depuis votre appareil.</li>
+        <li data-i18n="helpStep2">Cliquez sur « Commencer l’analyse » pour détecter les fichiers et leurs imports internes.</li>
+        <li data-i18n="helpStep3">Sélectionnez un fichier dans l’explorateur ou le graphe pour afficher ses dépendances.</li>
+        <li data-i18n="helpStep4">Déplacez le graphe à la souris ; utilisez la molette ou les boutons pour zoomer.</li>
+      </ol>
+      <p class="privacy-note"><span aria-hidden="true">◇</span><span data-i18n="privacy">Vos fichiers restent sur votre appareil</span></p>
+    </dialog>
+  </body>
+</html>

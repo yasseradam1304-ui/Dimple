@@ -1,0 +1,46 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - 'dependency-explorer/**'
+      - 'README.md'
+      - '.github/workflows/deploy.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set the public site URL (canonical, sitemap, social previews)
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [ "${repo,,}" = "${owner}.github.io" ]; then
+            url="https://${owner}.github.io/"
+          else
+            url="https://${owner}.github.io/${repo}/"
+          fi
+          today="$(date -u +%F)"
+          echo "Site URL: $url"
+          sed -i "s|__SITE_URL__|${url}|g; s|__LASTMOD__|${today}|g" \
+            dependency-explorer/index.html \
+            dependency-explorer/robots.txt \
+            dependency-explorer/sitemap.xml \
+            dependency-explorer/404.html
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dependency-explorer
