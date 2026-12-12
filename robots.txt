@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yasseradam1304-ui.github.io/Dimple/sitemap.xml
